@@ -17,8 +17,8 @@ section:before{content:'✦  ❄  ✦';color:#c53c46;font-size:1.3em}section b,s
 .marquee h1 i{color:#ffda87}
 .marquee .ticket{font-weight:800;color:#ffe3a2;letter-spacing:.24em;font-size:.65em}
 .bulbs{position:absolute;top:0;left:0;width:100%;height:10px;background:radial-gradient(circle,#fffbd7 2px,#ffc554 3px,transparent 4px) center/26px 10px;filter:drop-shadow(0 0 4px #ffd468);animation:lights 1.2s alternate infinite}
-.tease{display:grid;place-items:center;min-height:1.6em;font-weight:bold;font-size:.87em;color:#fff1cf}
-.tease span{grid-area:1/1;animation:peek 21s infinite both;animation-delay:var(--delay);opacity:0}
+.tease{display:grid;place-items:center;position:relative;z-index:2;width:68%;margin:9px auto 4px;min-height:2em;font-weight:800;font-size:clamp(18px,1.95vw,26px);line-height:1.2;color:#fff7cd;background:#500e24;border-radius:12px;padding:7px 10px}
+.tease span{grid-area:1/1;animation:peek 35s infinite both;animation-delay:var(--delay);opacity:0}
 .parcel{position:absolute;bottom:11%;left:9%;width:min(6vw,8vh);aspect-ratio:1.4;background:linear-gradient(90deg,#188772 40%,#ffda78 40% 60%,#188772 60%);border-radius:4px;box-shadow:0 5px #4d122755;transform:rotate(-8deg)}
 .parcel.right{left:auto;right:9%;transform:rotate(8deg)}
 .parcel:before{content:"";position:absolute;width:112%;height:35%;left:-6%;top:-12%;background:linear-gradient(90deg,#44b29a 41%,#ffe192 41% 59%,#44b29a 59%);border-radius:3px;box-shadow:0 3px #083f3533;animation:lid 3s infinite}
@@ -27,10 +27,10 @@ section:before{content:'✦  ❄  ✦';color:#c53c46;font-size:1.3em}section b,s
 .curtain #joinbox{font-size:.92em}.curtain #qr img{border-radius:12px;margin:4px auto}
 @keyframes snow{to{background-position:53px 98px}}@keyframes snow2{to{background-position:-87px 142px}}
 @keyframes lights{to{filter:drop-shadow(0 0 1px #ffd468);opacity:.68}}
-@keyframes peek{0%,14.28%,100%{opacity:0;transform:translateY(5px)}1.5%,12.8%{opacity:1;transform:translateY(0)}}
+@keyframes peek{0%,14.28%,100%{opacity:0;transform:translateY(5px)}0.65%,13.65%{opacity:1;transform:translateY(0)}}
 @keyframes lid{0%,85%,100%{transform:none}14%,70%{transform:translate(-70%,-55%) rotate(-54deg)}}
 @keyframes pop{0%,85%,100%{transform:translateY(55%) scale(.1);opacity:0}16%{transform:translateY(-25%) scale(1.12);opacity:1}28%,68%{transform:translateY(-7%) scale(1);opacity:1}}
-@media(max-width:650px){.marquee h1{font-size:6vw!important}.tease{font-size:.72em}.marquee .ticket{font-size:.54em}.parcel{left:4%}.parcel.right{right:4%}}
+@media(max-width:650px){.marquee h1{font-size:6vw!important}.tease{font-size:15px}.marquee .ticket{font-size:.54em}.parcel{left:4%}.parcel.right{right:4%}}
 @media(prefers-reduced-motion:reduce){.marquee *,.marquee:before,.marquee:after,.parcel:before{animation:none!important}.tease span:first-child{opacity:1}.parcel span{transform:translateY(-15%)}}
 </style>
 <main id="show"><header><b>✦ KUCHING / CHRISTMAS SHOWDOWN</b><span><b id=modePill></b></span><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶ Full screen</button></header><div id="notice"></div><div id="scores"></div><div id="stage"></div><dialog id="entry"></dialog></main>
@@ -139,8 +139,8 @@ function idle(title){id=Math.random().toString(36);send({id,type:-1,title,opts:[
 function fail(){$('notice').textContent='Connection lost. Check that Start.py is running.'}
 function opening(){
 const hints=['🔎 Can you name it before it clears?','🧩 The answer is hiding in plain sight','👀 One of these is an imposter','💸 How much would you pay?','🎭 Can you outsmart the other two teams?','⏳ Four picks. One perfect order.','📼 Boomer vs Zoomer 📱'];
-return '<div class="marquee"><div class="bulbs"></div><div class="ticket">✦ '+(N===6?'THE MAIN EVENT':'THE PRACTICE SHOW')+' ✦</div><h1>Christmas <i>Showdown</i></h1><div class="tease" aria-hidden="true">'+hints.map((h,k)=>'<span style="--delay:'+k*3+'s">'+h+'</span>').join('')+'</div><div aria-hidden="true" class="parcel"><span>🔍</span></div><div aria-hidden="true" class="parcel right"><span>🏆</span></div></div>'}
-function home(){phase='home';idle('Choose your team and watch the laptop');board();$('stage').innerHTML='<section class="curtain">'+opening()+(online?join:'<p>Pass the laptop for secret answers, or play every team yourself.</p>')+btn(N===6?'Start hands-free show →':'Start the show →','intro(0)','go')+'</section><nav>'+titles.map((x,k)=>btn((k+1)+' · '+x,'intro('+widthOfRound()*k+')')).join('')+'</nav><small>'+(N===6?'Seven rounds · 36 questions · About 30 minutes':'Seven rounds · 14 questions · Separate practice set')+'</small>';updateLobby()}
+return '<div class="marquee"><div class="bulbs"></div><div class="ticket">✦ '+(N===6?'THE MAIN EVENT':'THE PRACTICE SHOW')+' ✦</div><h1>Christmas <i>Showdown</i></h1><div class="tease" aria-hidden="true">'+hints.map((h,k)=>'<span style="--delay:'+k*5+'s">'+h+'</span>').join('')+'</div><div aria-hidden="true" class="parcel"><span>🔍</span></div><div aria-hidden="true" class="parcel right"><span>🏆</span></div></div>'}
+function home(){phase='home';idle('Choose your team and watch the laptop');board();$('stage').innerHTML='<section class="curtain">'+opening()+(online?join:'<p>Pass the laptop for secret answers, or play every team yourself.</p>')+btn(N===6?'Start hands-free show →':'Start the show →','intro(0)','go')+'</section>';updateLobby()}
 let until=0,hold=false,remaining=0;
 function autoBar(seconds,label){
  if(N!==6)return '';
