@@ -1,0 +1,115 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kuching Christmas Showdown • Practice</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#164c43,#072825 75%);color:#fff8df;font:clamp(16px,1.5vw,23px)/1.4 system-ui;margin:0;text-align:center;min-height:100vh}main{max-width:1250px;padding:2vh 4vw;margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,small{font-size:.75em;letter-spacing:.07em;color:#bcd9ce}b,strong{color:#ffd981}h1,h2{font: bold clamp(38px,6vw,90px)/1 Georgia;margin:.25em auto}h2{font-size:clamp(28px,3.4vw,54px)}button,input,select{font:inherit;border:1px solid #ffffff40;color:inherit;background:#ffffff10;border-radius:14px;padding:.6em 1em;cursor:pointer}button:hover{background:#ffffff28}button:disabled{opacity:.5}button.go,.go:hover{background:#ffcf72;color:#162e2a;font-weight:750}button.pick{background:#ce4842}input,select{background:#163833;max-width:100%}article{flex:1;border-radius:13px;border:1px solid #ffffff30;border-top:4px solid var(--c);padding:10px;background:#00171544;min-width:100px}article strong{color:var(--c)}section{min-height:53vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4vh;animation:enter .3s ease}nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:15px auto}nav button{font-size:.8em}.big{font-size:clamp(35px,6vw,92px);font-weight:bold;line-height:1.12;letter-spacing:.04em}canvas{width:min(36vh,80vw);border-radius:22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(850px,100%);margin:12px auto}.grid>*{padding:.7em;border:1px solid #ffffff40;border-radius:12px;background:#ffffff0c}progress{accent-color:#ffce72;width:75%;height:10px}.flag{display:inline-block;margin:10px;width:38%;font-size:.8em}.flag svg{width:90%;max-height:17vh;display:block;margin:auto}.panel{width:min(95%,800px)}dialog{background:#102f2b;color:inherit;border:1px solid #668a80;border-radius:20px;width:min(540px,95vw)}dialog::backdrop{background:#052421fa}p{margin:8px auto}footer{margin-top:14px}button{touch-action:manipulation}#notice{color:#ffc1ad} @keyframes enter{from{opacity:.3;transform:translateY(8px)}}@media(max-width:600px){.grid{grid-template-columns:1fr}article{padding:5px}main{padding:12px}.row{gap:4px}section{min-height:45vh}}
+
+body{background:radial-gradient(circle at 10px 12px,#ffffff18 1.6px,transparent 2px) 0 0/48px 48px,linear-gradient(155deg,#125747,#073931);font-family:ui-rounded,'Trebuchet MS',system-ui}
+main{max-width:1150px}header{padding:8px 0}section{background:#fff6de;color:#163e34;border:6px solid #f2dbb2;border-radius:34px;box-shadow:0 8px #082e28;margin:15px auto;padding:3vh 3vw;position:relative}
+section:before{content:'✦  ❄  ✦';color:#c53c46;font-size:1.3em}section b,section strong{color:#a9313e}section small{color:#336355}section h1{font-size:clamp(36px,5vw,68px)}em{color:#c73849!important}article{background:#092f2b;border-radius:20px;color:white}section article strong{color:var(--c)}button{border-radius:24px;font-weight:bold}button.go,button.go:hover{background:#bf3448;color:white;box-shadow:0 4px #871e34}section button{background:#145a49;color:white}section button:hover{background:#227860}.grid>*{background:#f5e4bd;border:2px solid #e3cda3}#qr img{margin:8px auto;border:10px solid white;border-radius:14px}#qr canvas{width:auto}#url{width:100%;font-size:14px}#joinbox{max-width:100%}#pad button{min-height:56px}#pad h2{margin:24px auto}#pad input{width:90%}#pad{max-width:560px;margin:auto}
+</style>
+<main><header><b>✦ KUCHING / CHRISTMAS SHOWDOWN</b><span>PRACTICE ONLY</span><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶ Full screen</button></header><div id="notice"></div><div id="scores"></div><div id="stage"></div><dialog id="entry"></dialog></main>
+<script>
+const $=x=>document.getElementById(x),teams=['Holly','Frost','Gold'],members=['🍒 Holly berries','☃️ Snow crew','⭐ Star squad'],colors=['#ff9182','#82e8de','#ffcf72'],titles=['What Am I Looking At?','The Answer Is Hiding','Spot the Imposter','The Price Is Right','Majority Rules','Put It in Order'],rules=[
+'Study the picture as it clears every 4 seconds. A correct answer earns 50, 40, 30, 20 or 10 points. One guess per team.',
+'Crack the visual clue. Correct teams earn 40, 20 and 10 in speed order.',
+'One flag has been altered. Pick its letter. Correct teams earn 40, 20 and 10 in speed order.',
+'Guess the Malaysian launch price in ringgit. Closest wins 40. Ties share first place and each earn 40.',
+'Predict the others. If two teams pick the same option, the lone team wins 40. All different or all alike earns nobody points.',
+'Tap all four titles in order from earliest to latest. Earn 10 per correct position and a 20-point bonus for a perfect order.'],
+questions=[
+['Name the object',['Compass','Pocket watch','Stopwatch','Alarm clock'],0,'🧭'],
+['Name the animal',['Leopard','Tiger','Giraffe','Zebra'],2,'🦒'],
+['Which expression fits?',['Out of time','Time after time','A long time','Once upon a time'],1,'TIME → TIME'],
+['Which movie fits?',['Cast Away','The Martian','Gravity','Interstellar'],1,'👨‍🚀　🔴　🥔　🌱'],
+['Which flag is wrong?',['A · Japan','B · France','C · Italy','D · Germany'],3,'Germany’s stripes should be black, red, then gold.'],
+['Find the altered flag',['A · Sweden','B · Bangladesh','C · Austria','D · Nigeria'],0,'Sweden’s cross is yellow on blue.'],
+['AirPods 4 with active noise cancellation',['Apple Malaysia · September 2024'],829,'Apple Malaysia launch price, including the charging case.'],
+['M4 Mac mini · base model',['Apple Malaysia · October 2024'],2499,'Apple Malaysia’s starting price for the M4 model.'],
+['Only one stall is still open in Kuching. Where do you queue?',['Kolo mee','Sarawak laksa','Tomato kueh tiaw']],
+['Pick a movie prop to help Santa finish his deliveries.',['Time machine','Invisibility cloak','Flying car']],
+['Cinema premieres · earliest first',['Avatar','Harry Potter and the Philosopher’s Stone','Inside Out','The Incredibles'],[1,3,0,2],'2001 · 2004 · 2009 · 2015'],
+['Animation showdown · earliest first',['Kung Fu Panda','Monsters, Inc.','Coco','Toy Story'],[3,1,0,2],'1995 · 2001 · 2008 · 2017']];
+const online=location.protocol.startsWith("http")&&location.hash!=="#solo",path=location.pathname,join='<div id=joinbox><b>1 · Scan the code on each phone</b><div id=qr></div><div id=link></div><p>2 · Pick a team. Agree on one answer before anyone locks it in.</p><small id=count>Connecting…</small></div>';
+let i=0,r=0,score=[0,0,0],votes={},phase='',id='',start=0,limit=0,last=-1,busy=false;
+const btn=(name,action,cl='')=>'<button class="'+cl+'" onclick="'+action+'">'+name+'</button>';
+function board(){ $('scores').innerHTML='<div class="row" style="margin:14px auto">'+teams.map((t,k)=>'<article style="--c:'+colors[k]+'"><strong>'+t+'　'+score[k]+'</strong><br><small>'+(phase==='home'?members[k]:phase==='play'?(votes[k]?'✓ Locked':'Thinking…'):phase==='result'?'+'+gain[k]+' pts':'Ready')+'</small></article>').join('')+'</div>'}
+let peer,room,invite='',peers=new Set(),tokens=new Map(),active=new Map();
+function updateLobby(){
+ if(!$('link')||!invite)return;
+ if(!$('url')){
+ $('link').innerHTML='<input aria-label="Phone link" readonly id=url onclick="this.select()">';
+ $('url').value=invite;
+ if(window.QRCode)new QRCode($('qr'),{text:invite,width:152,height:152,correctLevel:QRCode.CorrectLevel.L});
+ }
+ $('count').textContent=teams.map((t,k)=>t+' '+[...peers].filter(c=>active.get(c)===k).length).join('   •   ')+'   /   phones ready';
+}
+function sync(){for(let c of peers)if(c.open)c.send({index:room.type<0?-1:i,id:room.id,locked:Object.keys(votes),team:active.get(c)??-1});updateLobby()}
+async function send(obj){room=obj;sync()}
+function receive(c,v){
+ if(!v||typeof v!=='object'||!peers.has(c))return;
+ if(Number.isInteger(v.pick)&&teams[v.pick]!==undefined){active.set(c,v.pick);sync();return}
+ let k=active.get(c),a=v.a,t=(Date.now()-start)/1000;
+ if(k===undefined||phase!=='play'||busy||room.id!==v.id||votes[k]||t>limit)return;
+ if(r===5?!(Array.isArray(a)&&a.length===4&&a.every(Number.isInteger)&&[...a].sort().join()==='0,1,2,3'):!(Number.isInteger(a)&&a>=0&&a<(r===3?1000000:questions[i][1].length)))return;
+ votes[k]=[a,t];board();sync()
+}
+function host(){
+ peer=new Peer();
+ peer.on('open',pid=>{invite=location.href.split('#')[0]+'#join='+pid;updateLobby()});
+ peer.on('connection',c=>{c.on('open',()=>{peers.add(c);sync()});c.on('data',v=>receive(c,v));let drop=()=>{peers.delete(c);active.delete(c);updateLobby()};c.on('error',drop);c.on('close',drop)});
+ peer.on('error',()=>{$('notice').textContent='Phone connection issue. Check internet access or open the downloaded file for laptop play.'});
+ peer.on('disconnected',()=>{if(!peer.destroyed)peer.reconnect()})
+}
+function idle(title){id=Math.random().toString(36);send({id,type:-1,title,opts:[]}).catch(fail)}
+function fail(){$('notice').textContent='Connection lost. Check that Start.py is running.'}
+function home(){phase='home';idle('Choose your team and watch the laptop');board();$('stage').innerHTML='<section><b>✦　THE PRACTICE SHOW　✦</b><h1>🎄 Christmas<br><em style="color:#ffce72">Showdown</em></h1>'+(online?join:'<p>Pass the laptop for secret answers, or play every team yourself.</p>')+btn('Start the show →','intro(0)','go')+'</section><nav>'+titles.map((x,k)=>btn((k+1)+' · '+x,'intro('+2*k+')')).join('')+'</nav><small>Six rounds · 12 practice questions · New questions for the final show</small>';updateLobby()}
+function intro(n){i=n;r=i>>1;phase='intro';idle(titles[r]);board();$('stage').innerHTML='<section><b>ROUND 0'+(r+1)+' / 06　✦　TWO QUESTIONS</b><h1>'+titles[r]+'</h1><p class="panel">'+rules[r]+'</p><small>'+(online?'Watch the laptop for clues. Tap your answer on your phone, then Lock answer. The first lock counts for the whole team.':'Laptop mode allows untimed entries. Speed rounds give every correct team 40 points. The zoom round uses the current reveal value.')+'</small>'+btn('Show question →','play()','go')+'</section>'+btn('Lobby','home()')}
+function flags(){let rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>',circle=(x,c)=>'<circle cx="'+x+'" cy="50" r="30" fill="'+c+'"/>',red='#d92136',white='white',blue='#164794',green='#00865d',trio=(a,b,c)=>[a,b,c].map((v,k)=>rect(k*50,0,50,100,v)).join(''),stripes=(a,b,c)=>[a,b,c].map((v,k)=>rect(0,k*33.333,150,34,v)).join('');
+return '<div class=panel>'+(i===4?[rect(0,0,150,100,white)+circle(75,red),trio(blue,white,red),trio(green,white,red),stripes('black','#ffc800',red)]:[rect(0,0,150,100,'#07659c')+rect(47,0,19,100,white)+rect(0,40,150,20,white),rect(0,0,150,100,'#006a4e')+circle(67.5,red),stripes(red,white,red),trio(green,white,green)]).map((f,k)=>'<div class=flag><svg viewBox="0 0 150 100">'+f+'</svg>'+questions[i][1][k]+'</div>').join('')+'</div>'}
+function picture(step){let c=$('pic');if(!c)return;let tmp=document.createElement('canvas');tmp.width=tmp.height=400;let g=tmp.getContext('2d');g.fillStyle='#fff0d3';g.fillRect(0,0,400,400);g.textAlign='center';g.textBaseline='middle';g.font='290px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';g.fillText(questions[i][3],200,215);let ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;if(i===0){let small=document.createElement('canvas');small.width=small.height=[6,10,18,35,400][step];small.getContext('2d').drawImage(tmp,0,0,small.width,small.height);ctx.drawImage(small,0,0,400,400)}else{let w=[39,75,130,220,400][step];ctx.drawImage(tmp,200-w/2,200-w/2,w,w,0,0,400,400)}}
+async function play(){if(busy)return;busy=true;votes={};limit=[20,18,15,25,18,35][r];last=-1;id=Math.random().toString(36);let [title,opts,ans,clue]=questions[i];try{await send({id,type:r,title,opts,limit})}catch{busy=false;return fail()}busy=false;phase='play';start=Date.now();board();$('stage').innerHTML='<div class=row><b>'+titles[r]+' · '+(i%2+1)+'/2</b><strong id=timer></strong></div><section><h2>'+title+'</h2>'+(r===0?'<canvas id=pic width=400 height=400></canvas>':r===1?'<div class=big>'+clue+'</div>':r===2?flags():r===3?'<div class=big>RM ?</div>'+opts[0]:'')+([2,3].includes(r)?'':'<div class=grid>'+opts.map((x,k)=>'<div><b>'+('ABCD'[k])+'</b>　'+x+'</div>').join('')+'</div>')+'</section><div id=controls></div><footer>'+btn('Reveal answers','reveal()','go')+btn('Skip question','next()')+btn('Lobby','home()')+'</footer>';controls();tick()}
+function controls(){$('controls').innerHTML=online?'<small>Lock in on your phones · Reveal when ready</small>':'<nav>'+teams.map((x,k)=>votes[k]?'✓ '+x:btn(x+' answers','answer('+k+')')).join('')+'</nav>'}
+let gain=[];
+async function poll(){}
+function tick(){if(phase!=='play')return;let t=(Date.now()-start)/1000,step=Math.min(4,Math.floor(t/4));if(r===0&&last!==step){last=step;picture(step)}$('timer').textContent=(r===0?(50-step*10)+' pts · ':'')+(online?Math.ceil(Math.max(0,limit-t))+'s':'Laptop practice');if(online&&t>limit+.3&&!busy)reveal()}
+setInterval(tick,150);setInterval(()=>{if(online&&phase==='play'&&!busy)poll().catch(fail)},450);
+async function reveal(){if(busy||phase!=='play')return;busy=true;if(online){try{await poll()}catch{busy=false;return fail()}}phase='result';busy=false;let [title,opts,a,info]=questions[i],keys=Object.keys(votes).sort((x,y)=>votes[x][1]-votes[y][1]),rank=0;gain=[0,0,0];let text=r===4?'Only a 2–1 split pays out':r===3?'RM '+a:r===5?a.map(k=>opts[k]).join(' → '):opts[a];
+for(let k of keys){let [v,t]=votes[k];if(r===0&&v===a)gain[k]=Math.max(10,50-10*Math.floor(t/4));if((r===1||r===2)&&v===a)gain[k]=online?[40,20,10][rank++]:40;if(r===3&&Math.abs(v-a)===Math.min(...keys.map(j=>Math.abs(votes[j][0]-a))))gain[k]=40;if(r===4&&keys.length===3&&new Set(keys.map(j=>votes[j][0])).size===2&&keys.filter(j=>votes[j][0]===v).length===1)gain[k]=40;if(r===5){let n=v.filter((x,j)=>x===a[j]).length;gain[k]=n===4?60:n*10}score[k]+=gain[k]}
+idle(text);board();$('stage').innerHTML='<section><b>THE REVEAL</b><h2>'+text+'</h2>'+(r===0?'<canvas id=pic width=400 height=400></canvas>':r>=2&&info?info:'')+(r===4&&keys.length<3?'<p>All three teams must vote to score.</p>':'')+'<div class="row panel">'+teams.map((t,k)=>{let v=votes[k]?.[0];return '<article style="--c:'+colors[k]+'">'+t+'<br>'+(v===undefined?'No answer':r===3?'RM '+v:r===5?v.map(j=>'ABCD'[j]).join(' → '):opts[v])+'<br><strong>+'+gain[k]+'</strong></article>'}).join('')+'</div>'+btn(i===11?'See podium':'Continue →','next()','go')+'</section>';if(r===0)picture(4)}
+function next(){if(i===11){phase='end';idle('Show complete');board();$('stage').innerHTML='<section><div class=big>🏆</div><h1>'+teams.filter((t,k)=>score[k]===Math.max(...score)).join(' & ')+'</h1><p>Practice champions · '+Math.max(...score)+' points</p>'+btn('New show','score=[0,0,0];home()','go')+'</section>';return}if(i%2)intro(i+1);else{i++;play()}}
+function answer(k){$('entry').showModal();pad($('entry'),teams[k],r,questions[i][1],v=>{votes[k]=[v,(Date.now()-start)/1000];$('entry').close();board();controls()})}
+function pad(el,title,type,opts,submit){
+let seq=[],val=null;
+function draw(){el.innerHTML='<h2>'+title+'</h2>'+(type===3?'<label>Ringgit <input inputmode=numeric type=number min=0 max=999999 placeholder="RM"></label>':(type===5?'<p>Tap earliest first</p>':'')+'<div style="display:grid;gap:10px">'+opts.map((x,j)=>'<button class="'+(seq.includes(j)||val===j?'pick':'')+'">'+(seq.includes(j)?seq.indexOf(j)+1+'. ':'ABCD'[j]+' · ')+x+'</button>').join('')+'</div>')+'<nav><button id=clear>Clear</button><button class=go id=lock>Lock answer</button></nav>'+(el.tagName==='DIALOG'?'<button onclick="this.closest(\'dialog\').close()">Cancel</button>':'');
+el.querySelectorAll('div button').forEach((b,j)=>b.onclick=()=>{if(type===5){if(!seq.includes(j))seq.push(j)}else val=j;draw()});
+el.querySelector('#clear').onclick=()=>{seq=[];val=null;draw()};
+let lock=el.querySelector('#lock');lock.disabled=type===5?seq.length!==4:type===3?true:val===null;
+if(type===3)el.querySelector('input').oninput=e=>{val=Number(e.target.value);lock.disabled=!e.target.value||!Number.isInteger(val)||val<0||val>=1000000};
+lock.onclick=()=>{lock.disabled=true;submit(type===5?seq:val)}}
+draw()}
+function phone(pid){
+ document.querySelector('main').innerHTML='<header>🎄 CHRISTMAS SHOWDOWN <button id=change>Team</button></header><p id=status>Connecting to the laptop…</p><div id=pad></div>';
+ let el=$('pad'),msg=$('status'),seen='',c,selected=-1;
+ function choose(){seen='';msg.textContent='Choose your team';el.innerHTML=teams.map((x,k)=>'<p><button>'+members[k]+' · '+x+'</button></p>').join('');el.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{selected=k;c.send({pick:k})})}
+ function lost(){msg.textContent='Connection lost. Rejoin from the laptop or try again.';el.innerHTML=btn('Reconnect','location.reload()')}
+ $('change').onclick=()=>{if(c?.open){selected=-1;choose()}};
+ peer=new Peer();peer.on('error',lost);peer.on('open',()=>{
+ c=peer.connect(pid,{reliable:true});c.on('close',lost);c.on('error',lost);
+ c.on('open',choose);
+ c.on('data',s=>{
+ if(selected<0||s.team!==selected)return;
+ let locked=s.locked.includes(String(selected)),tag=s.id+':'+locked;
+ if(tag===seen)return;seen=tag;msg.textContent='Team '+teams[selected];
+ if(s.index<0||locked){el.textContent=s.index<0?'Watch the laptop for the next slide.':'✓ Answer locked for your team';return}
+ let [title,opts]=questions[s.index],type=s.index>>1;
+ pad(el,title,type,opts,a=>{c.send({id:s.id,a});el.textContent='Sending…'})
+ });setTimeout(()=>{if(!c.open)lost()},12000)
+ })
+}
+if(!online)home();else{
+ let player=location.hash.startsWith('#join=');
+ if(!player){home();let solo=document.createElement('button');solo.textContent='Laptop only';solo.onclick=()=>{location.hash='solo';location.reload()};document.querySelector('header').append(solo)}
+ function load(url,done){let js=document.createElement('script');js.src=url;js.onload=done;js.onerror=()=>{$('notice').textContent='Could not load multiplayer. Check your internet connection.'};document.head.append(js)}
+ if(!player)load('https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js',()=>{if($('url')){$('link').innerHTML='';updateLobby()}});
+ load('https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',()=>player?phone(location.hash.slice(6)):host())
+}
+</script></html>
